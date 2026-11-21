@@ -3,7 +3,6 @@ package rexcode_wasm
 import "base:runtime"
 import "core:fmt"
 import "core:io"
-import "core:os"
 import "core:strings"
 
 // =============================================================================
@@ -58,13 +57,6 @@ WAT_Options :: struct {
 
 DEFAULT_WAT_OPTIONS :: WAT_Options{
 	indent_unit = "  ",
-}
-
-print_wat :: proc(m: Module, file: ^os.File, opts := DEFAULT_WAT_OPTIONS) {
-	sb := strings.builder_make(context.allocator)
-	defer strings.builder_destroy(&sb)
-	sbprint_wat(&sb, m, opts)
-	os.write_string(file, strings.to_string(sb))
 }
 
 fprint_wat :: proc(w: io.Writer, m: Module, opts := DEFAULT_WAT_OPTIONS) {
